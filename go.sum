@@ -30,8 +30,8 @@ github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/cloudmock v0
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/cloudmock v0.57.0/go.mod h1:dzcEjy1WJ0Q4u9twNR3LcLhNoYMRCrMCMafpxa0TjPQ=
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.57.0 h1:RoO5+d7uCmDqovLrHCr2/BuViUXvdcrNxyNM1pN9dDQ=
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.57.0/go.mod h1:YqwkQPrWSC7+byyc1VlKbWLBF5JsW5IoL6xUkemYSXk=
-github.com/alexhokl/helper v0.0.97 h1:veJCwOVxsu3RytwqfakZf7gA8emQ2jA8XMgVlc5SQPE=
-github.com/alexhokl/helper v0.0.97/go.mod h1:DkN1a7Bh68HkXXbxBndbnbCmPl5Xn7zEY0XMVTZfo2g=
+github.com/alexhokl/helper v0.0.98 h1:nAfzmqfXMuHoOF6DEIfMSxyuVHULZZfM/W6bS1R8vKA=
+github.com/alexhokl/helper v0.0.98/go.mod h1:DkN1a7Bh68HkXXbxBndbnbCmPl5Xn7zEY0XMVTZfo2g=
 github.com/census-instrumentation/opencensus-proto v0.2.1/go.mod h1:f6KPmirojxKA12rnyqOA5BBL4O983OfeGPqjHWSTneU=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
 github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=

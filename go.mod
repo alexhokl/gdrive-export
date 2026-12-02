@@ -3,7 +3,7 @@ module github.com/alexhokl/gdrive-export
 go 1.26.0
 
 require (
-	github.com/alexhokl/helper v0.0.97
+	github.com/alexhokl/helper v0.0.98
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	golang.org/x/oauth2 v0.37.0

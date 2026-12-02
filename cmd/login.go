@@ -7,6 +7,7 @@ import (
 	"os"
 
 	"github.com/alexhokl/helper/authhelper"
+	"github.com/alexhokl/helper/cli"
 	"github.com/alexhokl/helper/googleapi"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
@@ -93,7 +94,7 @@ func runLogin(_ *cobra.Command, _ []string) error {
 	viper.Set("redirect_uri", client.Config.RedirectURL)
 	viper.Set("auth_url", client.Config.Endpoint.AuthURL)
 	viper.Set("token_url", client.Config.Endpoint.TokenURL)
-	if err := writeConfig(); err != nil {
+	if err := cli.WriteConfig(); err != nil {
 		return err
 	}
 	fmt.Printf("Login has been completed successfully. Tokens are stored in [%s]\n", viper.ConfigFileUsed())
