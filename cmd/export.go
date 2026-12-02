@@ -37,7 +37,7 @@ remaining inputs are still exported; the exit code is 1 if any input failed.`,
 	Example: `  gdrive-export export https://docs.google.com/document/d/<id>/edit
   gdrive-export export -o ~/Desktop <doc id> <sheet id>
   gdrive-export export --sheet Summary -o - https://docs.google.com/spreadsheets/d/<id>/edit`,
-	Args:    cobra.MinimumNArgs(1),
+	Args:    validateExportArgs,
 	PreRunE: validateExportOptions,
 	RunE:    runExport,
 }
@@ -48,6 +48,24 @@ func init() {
 	flags := exportCmd.Flags()
 	flags.StringVarP(&exportOpts.outputDir, "output-dir", "o", ".", `Directory to write files to ("-" writes a single output to standard output)`)
 	flags.StringVar(&exportOpts.sheet, "sheet", "", "Name of the only worksheet to export from Google Sheets (default: all worksheets)")
+}
+
+// validateExportArgs requires at least one file ID or URL, and points out
+// when the value given to --output-dir looks like the file that was meant to
+// be exported.
+func validateExportArgs(_ *cobra.Command, args []string) error {
+	if len(args) > 0 {
+		return nil
+	}
+	msg := "missing argument <file ID or URL>: specify at least one Google Doc or Google Sheet to export"
+	if exportOpts.outputDir != helper.StdoutOutputDir && helper.LooksLikeFileReference(exportOpts.outputDir) {
+		msg += fmt.Sprintf(
+			"\n[%s] was taken as the value of --output-dir (-o); put the output directory after -o and the file after it, e.g. gdrive-export export -o . %s",
+			exportOpts.outputDir,
+			exportOpts.outputDir,
+		)
+	}
+	return errors.New(msg)
 }
 
 func validateExportOptions(_ *cobra.Command, args []string) error {

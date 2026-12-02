@@ -40,6 +40,26 @@ func TestParseFileID(t *testing.T) {
 	}
 }
 
+func TestLooksLikeFileReference(t *testing.T) {
+	tests := []struct {
+		input string
+		want  bool
+	}{
+		{input: "https://docs.google.com/spreadsheets/d/1XyZ", want: true},
+		{input: "https://drive.google.com/open?id=1AbC", want: true},
+		{input: "https://example.com/", want: false},
+		{input: "exports", want: false},
+		{input: ".", want: false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.input, func(t *testing.T) {
+			if got := LooksLikeFileReference(tt.input); got != tt.want {
+				t.Errorf("LooksLikeFileReference(%q) = %v, want %v", tt.input, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestSanitizeFileName(t *testing.T) {
 	tests := []struct {
 		input string

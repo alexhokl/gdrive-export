@@ -46,3 +46,14 @@ func ParseFileID(input string) (string, error) {
 
 	return "", fmt.Errorf("unable to find a file ID in URL [%s]", input)
 }
+
+// LooksLikeFileReference reports whether the input is a URL from which a
+// Google Drive file ID can be parsed. Bare IDs are not considered, as they
+// cannot be told apart from directory names.
+func LooksLikeFileReference(input string) bool {
+	if !strings.Contains(input, "://") {
+		return false
+	}
+	_, err := ParseFileID(input)
+	return err == nil
+}
