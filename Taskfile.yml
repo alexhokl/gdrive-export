@@ -1,0 +1,51 @@
+version: "3"
+
+env:
+  APP_NAME: gdrive-export
+
+tasks:
+  build:
+    desc: Build
+    cmds:
+      - go build ./...
+
+  install:
+    desc: Install
+    cmds:
+      - go install
+
+  test:
+    desc: Test
+    cmds:
+      - go test ./...
+
+  coverage:
+    desc: Test with coverage
+    cmds:
+      - go test --cover ./...
+
+  coverage-html:
+    desc: Test with coverage in HTML
+    cmds:
+      - go test -coverprofile=coverage.out ./... && go tool cover -html=coverage.out -o coverage.html
+
+  open-coverage-html:
+    desc: Test with coverage in HTML and open the HTML
+    cmds:
+      - task coverage-html
+      - open coverage.html
+
+  completion-mac:
+    desc: Generate bash completion and save to homebrew
+    cmd: $APP_NAME completion bash > /opt/homebrew/etc/bash_completion.d/$APP_NAME
+
+  completion-linux:
+    desc: Generate bash completion and save configuration directory
+    cmd: $APP_NAME completion bash | sudo tee /etc/bash_completion.d/$APP_NAME
+
+  install-skill:
+    desc: Install the skill to the local system
+    cmds:
+      - mkdir -p ~/.agents/skills ~/.claude/skills
+      - ln -snf "{{.TASKFILE_DIR}}/skills/gdrive-export" ~/.agents/skills/gdrive-export
+      - ln -snf "{{.TASKFILE_DIR}}/skills/gdrive-export" ~/.claude/skills/gdrive-export
