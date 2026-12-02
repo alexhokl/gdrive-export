@@ -23,6 +23,12 @@ type loginOptions struct {
 
 var loginOpts loginOptions
 
+// readOnlyScopes are the scopes of every way to authenticate.
+var readOnlyScopes = []string{
+	drive.DriveReadonlyScope,
+	sheets.SpreadsheetsReadonlyScope,
+}
+
 // loginCmd represents the login command
 var loginCmd = &cobra.Command{
 	Use:     "login",
@@ -42,10 +48,7 @@ func init() {
 
 func runLogin(_ *cobra.Command, _ []string) error {
 	ctx := context.Background()
-	scopes := []string{
-		drive.DriveReadonlyScope,
-		sheets.SpreadsheetsReadonlyScope,
-	}
+	scopes := readOnlyScopes
 
 	savedAccessToken, err := authhelper.LoadTokenFromViper()
 	if err != nil {

@@ -10,6 +10,7 @@ import (
 	"github.com/alexhokl/helper/authhelper"
 	"github.com/alexhokl/helper/cli"
 	"github.com/spf13/cobra"
+	"github.com/spf13/viper"
 )
 
 const appName = "gdrive-export"
@@ -36,7 +37,18 @@ func Execute() {
 func init() {
 	cobra.OnInitialize(initConfig)
 
-	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", fmt.Sprintf("config file (default is %s)", filepath.Join(getConfigDir(), appName, "config.yaml")))
+	flags := rootCmd.PersistentFlags()
+	flags.StringVar(&cfgFile, "config", "", fmt.Sprintf("config file (default is %s)", filepath.Join(getConfigDir(), appName, "config.yaml")))
+	flags.String("service-account-key", "", "Path to the JSON key of a service account to use in place of the login token")
+	flags.Bool("application-default-credentials", false, "Use Application Default Credentials in place of the login token")
+	flags.String("subject", "", "Google Workspace user to impersonate via domain-wide delegation (service account only)")
+	for key, flag := range map[string]string{
+		helper.ServiceAccountKeyKey:             "service-account-key",
+		helper.ApplicationDefaultCredentialsKey: "application-default-credentials",
+		helper.SubjectKey:                       "subject",
+	} {
+		_ = viper.BindPFlag(key, flags.Lookup(flag))
+	}
 }
 
 func initConfig() {
@@ -53,13 +65,22 @@ func getConfigDir() string {
 }
 
 // validateToken refreshes the saved token if it has expired. It is skipped
-// for commands which do not call Google APIs.
+// for commands which do not call Google APIs, and when a service account is
+// used.
 func validateToken(cmd *cobra.Command, _ []string) error {
 	for c := cmd; c != nil; c = c.Parent() {
 		switch c.Name() {
 		case "login", "help", "completion":
 			return nil
 		}
+	}
+
+	auth, err := helper.GetAuthSettings()
+	if err != nil {
+		return err
+	}
+	if auth.Method != helper.AuthUser {
+		return nil
 	}
 
 	savedToken, config, err := helper.GetConfiguration()

@@ -24,13 +24,18 @@ There is no CI.
 - `cmd/root.go`: the `--config` flag, `cli.ConfigureViper` (config at
   `os.UserConfigDir()/gdrive-export/config.yaml`), and `validateToken`
   (`PersistentPreRunE`), which refreshes the saved token before every command
-  except `login`, `help` and `completion`.
+  except `login`, `help` and `completion`, unless a service account is used.
+  It also defines the service account flags (`--service-account-key`,
+  `--application-default-credentials`, `--subject`), bound to viper keys read
+  by `helper.GetAuthSettings`.
 - `cmd/login.go`: OAuth browser flow (`googleapi.New` or
   `googleapi.NewFromClientIDSecret`), with read-only scopes `drive.readonly`
   and `spreadsheets.readonly`; tokens and client settings are saved via viper.
-- `cmd/export.go`: resolves each argument to a file ID, reads its Drive
-  metadata and exports by MIME type (Docs: Drive export as `text/markdown`;
-  Sheets: Sheets API values, one CSV per worksheet).
+- `cmd/export.go`: `newHTTPClient` picks a service account key, Application
+  Default Credentials or the saved token; then it resolves each argument to a
+  file ID, reads its Drive metadata and exports by MIME type (Docs: Drive
+  export as `text/markdown`; Sheets: Sheets API values, one CSV per
+  worksheet).
 - `helper/`: pure, unit-tested logic (ID/URL parsing, file name sanitising,
   CSV writing, no-overwrite file creation, viper configuration).
 

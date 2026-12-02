@@ -38,6 +38,28 @@ go install github.com/alexhokl/gdrive-export@latest
 The scopes requested are read-only: `drive.readonly` and
 `spreadsheets.readonly`.
 
+### Service account
+
+To export without a browser (e.g. from a scheduled job), authenticate as a GCP
+service account instead of logging in. Enable the Google Drive API and the
+Google Sheets API in the service account's project, then pass one of these
+flags (or set the matching key in the configuration file):
+
+| Flag | Configuration key | Description |
+|------|-------------------|-------------|
+| `--service-account-key <path>` | `service_account_key` | JSON key of the service account |
+| `--application-default-credentials` | `application_default_credentials` | Application Default Credentials (`GOOGLE_APPLICATION_CREDENTIALS`, `gcloud auth application-default login`, or the service account of GKE Workload Identity, Cloud Run or GCE) |
+| `--subject <email>` | `subject` | Google Workspace user to impersonate via domain-wide delegation (optional) |
+
+```sh
+gdrive-export export --service-account-key ~/keys/exporter.json <file id>
+```
+
+Without `--subject`, a service account can read only files shared with its
+own email address. These options take precedence over the login token;
+`--service-account-key` and `--application-default-credentials` cannot be used
+together.
+
 ## Configuration
 
 The configuration (OAuth client and tokens) is stored at

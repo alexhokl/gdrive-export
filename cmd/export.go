@@ -128,12 +128,32 @@ func runExport(cmd *cobra.Command, args []string) error {
 	return nil
 }
 
+// newHTTPClient returns an HTTP client authenticated with a service account
+// key, Application Default Credentials, or the token saved by login.
 func newHTTPClient(ctx context.Context) (*http.Client, error) {
-	token, config, err := helper.GetConfiguration()
+	auth, err := helper.GetAuthSettings()
 	if err != nil {
 		return nil, err
 	}
-	return config.Client(ctx, token), nil
+
+	scopes := readOnlyScopes
+	var opts []googleapi.ServiceAccountOption
+	if auth.Subject != "" {
+		opts = append(opts, googleapi.WithSubject(auth.Subject))
+	}
+
+	switch auth.Method {
+	case helper.AuthServiceAccountKey:
+		return googleapi.NewServiceAccountHttpClient(ctx, auth.ServiceAccountKey, scopes, opts...)
+	case helper.AuthApplicationDefault:
+		return googleapi.NewDefaultHttpClient(ctx, scopes, opts...)
+	default:
+		token, config, err := helper.GetConfiguration()
+		if err != nil {
+			return nil, err
+		}
+		return config.Client(ctx, token), nil
+	}
 }
 
 func (e *exporter) export(input string) error {
