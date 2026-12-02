@@ -93,8 +93,8 @@ func runLogin(_ *cobra.Command, _ []string) error {
 	viper.Set("redirect_uri", client.Config.RedirectURL)
 	viper.Set("auth_url", client.Config.Endpoint.AuthURL)
 	viper.Set("token_url", client.Config.Endpoint.TokenURL)
-	if err := viper.WriteConfig(); err != nil {
-		return fmt.Errorf("unable to save configuration: %w", err)
+	if err := writeConfig(); err != nil {
+		return err
 	}
 	fmt.Printf("Login has been completed successfully. Tokens are stored in [%s]\n", viper.ConfigFileUsed())
 

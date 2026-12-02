@@ -10,6 +10,7 @@ import (
 	"github.com/alexhokl/helper/authhelper"
 	"github.com/alexhokl/helper/cli"
 	"github.com/spf13/cobra"
+	"github.com/spf13/viper"
 )
 
 const appName = "gdrive-export"
@@ -50,6 +51,28 @@ func getConfigDir() string {
 		os.Exit(1)
 	}
 	return configDir
+}
+
+// writeConfig saves the viper configuration. viper.WriteConfig fails when no
+// configuration file has been found (as on the first login), so the file is
+// then created at the default path. The file holds the OAuth client secret
+// and tokens, so it is readable by the owner only.
+func writeConfig() error {
+	path := viper.ConfigFileUsed()
+	if path == "" {
+		path = filepath.Join(getConfigDir(), appName, "config.yaml")
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+		return fmt.Errorf("unable to create configuration directory: %w", err)
+	}
+	if err := viper.WriteConfigAs(path); err != nil {
+		return fmt.Errorf("unable to save configuration to %s: %w", path, err)
+	}
+	if err := os.Chmod(path, 0o600); err != nil {
+		return fmt.Errorf("unable to restrict permissions of %s: %w", path, err)
+	}
+	viper.SetConfigFile(path)
+	return nil
 }
 
 // validateToken refreshes the saved token if it has expired. It is skipped
