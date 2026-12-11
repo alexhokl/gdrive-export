@@ -1,6 +1,6 @@
 module github.com/alexhokl/gdrive-export
 
-go 1.26.0
+go 1.27.5
 
 require (
 	github.com/alexhokl/helper v0.0.99
