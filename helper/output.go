@@ -20,7 +20,7 @@ var ErrFileExists = errors.New("file exists")
 // path. It fails with ErrFileExists if the file already exists (including
 // one written earlier in the same run), and removes the file if write fails.
 func WriteNewFile(path string, write func(io.Writer) error) (err error) {
-	file, err := os.OpenFile(filepath.Clean(path), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	file, err := os.OpenFile(filepath.Clean(path), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
 	if err != nil {
 		if errors.Is(err, os.ErrExist) {
 			return fmt.Errorf("%w: %s", ErrFileExists, path)
